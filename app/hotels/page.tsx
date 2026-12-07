@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import toast, { Toaster } from 'react-hot-toast';
-import { FaStar } from 'react-icons/fa';
+import Image from 'next/image';
+import { FaHotel, FaStar } from 'react-icons/fa';
 
 type Hotel = {
   _id: string;
@@ -11,8 +12,30 @@ type Hotel = {
   price: number;
   rating: number;
   amenities: string[];
-  imageUrl: string;
+  imageUrl?: string | null;
 };
+
+function HotelPhoto({ hotel, className }: { hotel: Hotel; className: string }) {
+  const [failedUrl, setFailedUrl] = useState<string>();
+  const imageUrl = hotel.imageUrl?.trim();
+
+  return (
+    <div className={`relative grid place-items-center overflow-hidden bg-slate-100 ${className}`}>
+      {imageUrl && imageUrl !== failedUrl ? (
+        <Image
+          src={imageUrl}
+          alt={hotel.name}
+          fill
+          unoptimized
+          className="object-cover"
+          onError={() => setFailedUrl(imageUrl)}
+        />
+      ) : (
+        <FaHotel aria-hidden="true" className="h-10 w-10 text-slate-400" />
+      )}
+    </div>
+  );
+}
 
 export default function HotelsPage() {
   const [hotels, setHotels] = useState<Hotel[]>([]);
@@ -81,11 +104,7 @@ export default function HotelsPage() {
 
       {selectedHotel && (
         <div className="bg-white border rounded-lg shadow p-6 mb-10 max-w-3xl mx-auto">
-          <img
-            src={selectedHotel.imageUrl || "/images/default-hotel.jpg"}
-            alt={selectedHotel.name}
-            className="w-full h-64 object-cover rounded mb-4"
-          />
+          <HotelPhoto hotel={selectedHotel} className="w-full h-64 rounded mb-4" />
           <h2 className="text-3xl font-bold mb-2">{selectedHotel.name}</h2>
           <p className="text-gray-600 mb-2">{selectedHotel.location}</p>
           <div className="flex items-center mb-2">
@@ -125,11 +144,7 @@ export default function HotelsPage() {
             className="border p-4 rounded shadow bg-white cursor-pointer hover:shadow-lg transition"
             onClick={() => setSelectedHotel(hotel)}
           >
-            <img
-              src={hotel.imageUrl || "/images/default-hotel.jpg"}
-              alt={hotel.name}
-              className="w-full h-48 object-cover rounded mb-3"
-            />
+            <HotelPhoto hotel={hotel} className="w-full h-48 rounded mb-3" />
             <h2 className="text-xl font-semibold text-blue-900">{hotel.name}</h2>
             <p className="text-sm text-gray-600">{hotel.location}</p>
             <div className="flex items-center my-1">

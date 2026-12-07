@@ -2,12 +2,13 @@
   "name": "client",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.34.9",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-     "seed:admin": "ts-node scripts/seedAdmin.ts"
+     "seed:admin": "node --experimental-strip-types --env-file-if-exists=.env.local scripts/seedAdmin.ts"
 
   },
   "dependencies": {
@@ -23,10 +24,10 @@
     "lucide-react": "^0.548.0",
     "mongodb": "^6.20.0",
     "mongoose": "^8.19.2",
-    "next": "16.0.0",
-    "next-auth": "^4.24.11",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
+    "next": "16.5.1",
+    "next-auth": "^4.24.15",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-hot-toast": "^2.6.0",
     "react-icons": "^5.5.0",
     "tailwind-merge": "^3.3.1",
@@ -39,7 +40,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.0.0",
+    "eslint-config-next": "16.5.1",
     "nodemon": "^3.1.10",
     "tailwindcss": "^4",
     "ts-node": "^10.9.2",

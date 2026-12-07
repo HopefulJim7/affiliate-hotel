@@ -22,19 +22,24 @@ export default function HomePage() {
       id: "movenpick",
       name: "Movenpick Hotel & Residences",
       description: "Up to 15% off stays, including breakfast. Use promo code: Nacohills.",
-      image: "/images/movenpick.jpg",
+      image: "/images/movenpick-room.webp",
+      imageAlt: "Guest room with a bed, red curtains, and window seating",
     },
     {
       id: "tribe",
       name: "Tribe Hotel",
       description: "Up to 20% off. Meaning boutique, personalized service. Use promo code: Nacob10.",
-      image: "/images/tribe.jpg",
+      image: "/images/tribe-lobby.webp",
+      imageAlt: "The lobby at Tribe Hotel in Nairobi",
+      photoCredit: { author: "Sdkb", source: "https://commons.wikimedia.org/wiki/File:Tribe_Hotel_lobby.jpg" },
     },
     {
       id: "fairmont",
       name: "Fairmont The NorFolk",
       description: "Up to 25% off. Premier location offering timeless elegance. Use promo code: Nacob25.",
-      image: "/images/fairmont.jpg",
+      image: "/images/fairmont-norfolk.webp",
+      imageAlt: "Exterior of Fairmont The Norfolk in Nairobi",
+      photoCredit: { author: "Bahnfrend", source: "https://commons.wikimedia.org/wiki/File:Fairmont_The_Norfolk_(Nairobi),_2025_(01).jpg" },
     },
   ];
 
@@ -99,15 +104,25 @@ export default function HomePage() {
               key={hotel.id}
               className="bg-slate-100 text-blue-900 rounded-lg shadow-md p-6 transform transition duration-300 hover:scale-[1.02] hover:ring-2 hover:ring-blue-300"
             >
-              <div className="mb-4">
-                <Image
-                  src={hotel.image}
-                  alt={hotel.name}
-                  width={400}
-                  height={250}
-                  className="rounded-md object-cover w-full h-auto"
-                />
-              </div>
+              <figure className="mb-4">
+                <div className="relative aspect-video overflow-hidden rounded-md bg-slate-200">
+                  <Image
+                    src={hotel.image}
+                    alt={hotel.imageAlt}
+                    fill
+                    sizes="(min-width: 1152px) 350px, (min-width: 768px) 33vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                {hotel.photoCredit && (
+                  <figcaption className="mt-2 text-xs text-slate-600">
+                    <a href={hotel.photoCredit.source} className="underline">{hotel.photoCredit.author} / Wikimedia Commons</a>
+                    {" · "}
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline">CC BY-SA 4.0</a>
+                    {" · Resized and display cropped"}
+                  </figcaption>
+                )}
+              </figure>
               <h3 className="text-xl font-bold mb-2">{hotel.name}</h3>
               <p className="text-sm text-gray-800 mb-4">{hotel.description}</p>
               <Link href={`/hotels/${hotel.id}`}>
